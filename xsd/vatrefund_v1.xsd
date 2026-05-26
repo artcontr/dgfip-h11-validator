@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  vatrefund_v1.xsd — POC reconstruction v1.11BIS.
+  Référence les elements globaux de cm via ref="cm:X".
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:ec.europa.eu:taxud:fiscalis:vatrefund:v1"
+           xmlns:cm="urn:ec.europa.eu:taxud:fiscalis:common:v1"
+           xmlns:iso="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1"
+           targetNamespace="urn:ec.europa.eu:taxud:fiscalis:vatrefund:v1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:import namespace="urn:ec.europa.eu:taxud:fiscalis:common:v1" schemaLocation="commontypes_v1.xsd"/>
+  <xs:import namespace="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1" schemaLocation="isotypes_v1.xsd"/>
+
+  <xs:simpleType name="VATNumber_Type">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9]{1,14}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="VATIdentificationNumber_Type">
+    <xs:simpleContent>
+      <xs:extension base="VATNumber_Type">
+        <xs:attribute name="issuedBy" type="iso:CountryCode_Type" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="TaxReferenceNumber_Type">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="issuedBy" type="iso:CountryCode_Type" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="Name_Type">
+    <xs:sequence>
+      <xs:element ref="cm:NameFree"/>
+    </xs:sequence>
+    <xs:attribute name="nameType" type="xs:string" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="AddressStruct_Type">
+    <xs:sequence>
+      <xs:element ref="cm:Street"/>
+      <xs:element ref="cm:BuildingIdentifier" minOccurs="0"/>
+      <xs:element ref="cm:PostCode"/>
+      <xs:element ref="cm:City"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Supplier_Type">
+    <xs:sequence>
+      <xs:element name="Name" type="Name_Type"/>
+      <xs:choice>
+        <xs:element name="AddressFree" type="xs:string"/>
+        <xs:element name="AddressStruct" type="AddressStruct_Type"/>
+      </xs:choice>
+      <xs:element name="TelephoneNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="CountryCode" type="iso:CountryCode_Type"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="EUSupplier_Type">
+    <xs:sequence>
+      <xs:element name="Name" type="Name_Type"/>
+      <xs:choice>
+        <xs:element name="AddressFree" type="xs:string"/>
+        <xs:element name="AddressStruct" type="AddressStruct_Type"/>
+      </xs:choice>
+      <xs:element name="TelephoneNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="CountryCode" type="iso:CountryCode_Type"/>
+      <xs:element name="EUTraderID" minOccurs="0">
+        <xs:complexType>
+          <xs:choice>
+            <xs:element name="VATIdentificationNumber" type="VATIdentificationNumber_Type"/>
+            <xs:element name="TaxReferenceNumber" type="TaxReferenceNumber_Type"/>
+          </xs:choice>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GoodsDescription_Type">
+    <xs:sequence>
+      <xs:element name="Code">
+        <xs:simpleType>
+          <xs:restriction base="xs:integer"><xs:minInclusive value="1"/><xs:maxInclusive value="10"/></xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="SubCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="FreeText" minOccurs="0">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="language" type="iso:Language_Type" use="required"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TransactionDescription_Type">
+    <xs:sequence>
+      <xs:element name="TaxableAmount" type="cm:MoneyAmount_Type"/>
+      <xs:element name="VATAmount" type="cm:SignedMoneyAmount_Type"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Deduction_Type">
+    <xs:sequence>
+      <xs:element name="ProRataRate" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="100"/></xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="DeductibleVATAmount" type="cm:SignedMoneyAmount_Type"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

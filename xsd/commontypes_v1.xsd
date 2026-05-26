@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  commontypes_v1.xsd — POC reconstruction v1.8BIS (minimum utile).
+  Elements globaux NameFree/Street/BuildingIdentifier/PostCode/City/FreeText sont dans le ns cm
+  (référençables via ref="cm:NameFree" depuis vatrefund_v1.xsd).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:ec.europa.eu:taxud:fiscalis:common:v1"
+           xmlns:iso="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1"
+           targetNamespace="urn:ec.europa.eu:taxud:fiscalis:common:v1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:import namespace="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1" schemaLocation="isotypes_v1.xsd"/>
+
+  <xs:simpleType name="MSCountryCode_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AT"/><xs:enumeration value="BE"/><xs:enumeration value="BG"/>
+      <xs:enumeration value="HR"/><xs:enumeration value="CY"/><xs:enumeration value="CZ"/>
+      <xs:enumeration value="DK"/><xs:enumeration value="EE"/><xs:enumeration value="FI"/>
+      <xs:enumeration value="DE"/><xs:enumeration value="EL"/><xs:enumeration value="HU"/>
+      <xs:enumeration value="IE"/><xs:enumeration value="IT"/><xs:enumeration value="LV"/>
+      <xs:enumeration value="LT"/><xs:enumeration value="LU"/><xs:enumeration value="MT"/>
+      <xs:enumeration value="NL"/><xs:enumeration value="PL"/><xs:enumeration value="PT"/>
+      <xs:enumeration value="RO"/><xs:enumeration value="SK"/><xs:enumeration value="SI"/>
+      <xs:enumeration value="ES"/><xs:enumeration value="SE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MSCurrCode_Type">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="EUR"/><xs:enumeration value="BGN"/><xs:enumeration value="CZK"/>
+      <xs:enumeration value="DKK"/><xs:enumeration value="HUF"/><xs:enumeration value="PLN"/>
+      <xs:enumeration value="RON"/><xs:enumeration value="SEK"/><xs:enumeration value="HRK"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="NameFree_Type">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="200"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Street_Type">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="150"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="BuildingIdentifier_Type">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="50"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PostCode_Type">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="20"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="City_Type">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="100"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="FreeText_Type">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="500"/></xs:restriction>
+  </xs:simpleType>
+
+  <!-- Elements globaux référençables depuis vatrefund (via ref="cm:X") -->
+  <xs:element name="NameFree" type="NameFree_Type"/>
+  <xs:element name="Street" type="Street_Type"/>
+  <xs:element name="BuildingIdentifier" type="BuildingIdentifier_Type"/>
+  <xs:element name="PostCode" type="PostCode_Type"/>
+  <xs:element name="City" type="City_Type"/>
+
+  <xs:complexType name="MoneyAmount_Type">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="currency" type="iso:CurrCode_Type" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="SignedMoneyAmount_Type">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="currency" type="iso:CurrCode_Type" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+</xs:schema>

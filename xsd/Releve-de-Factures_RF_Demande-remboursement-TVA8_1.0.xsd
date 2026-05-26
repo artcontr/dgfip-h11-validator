@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Releve-de-Factures_RF_Demande-remboursement-TVA8_1.0.xsd — POC reconstruction v1.20bis.
+  Source: Documentation-Schema-ReleveDeFacture_V1.20bis (impots.gouv.fr).
+  Target namespace : http://www.minefi.gouv.fr/gaia/Releve-de-Factures_RF_Demande-remboursement-TVA8_1.0
+  Contraintes documentées non tenables en XSD pure (cohérence currency, date) — voir validate.py pour les contrôles applicatifs.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://www.minefi.gouv.fr/gaia/Releve-de-Factures_RF_Demande-remboursement-TVA8_1.0"
+           xmlns:cm="urn:ec.europa.eu:taxud:fiscalis:common:v1"
+           xmlns:vr="urn:ec.europa.eu:taxud:fiscalis:vatrefund:v1"
+           xmlns:iso="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1"
+           targetNamespace="http://www.minefi.gouv.fr/gaia/Releve-de-Factures_RF_Demande-remboursement-TVA8_1.0"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:import namespace="urn:ec.europa.eu:taxud:fiscalis:common:v1" schemaLocation="commontypes_v1.xsd"/>
+  <xs:import namespace="urn:ec.europa.eu:taxud:fiscalis:vatrefund:v1" schemaLocation="vatrefund_v1.xsd"/>
+  <xs:import namespace="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1" schemaLocation="isotypes_v1.xsd"/>
+
+  <xs:simpleType name="RestrictedSequenceNumber_Type">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="999999"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="ImportInformationType">
+    <xs:sequence>
+      <xs:element name="SequenceNumber" type="RestrictedSequenceNumber_Type"/>
+      <xs:element name="ReferenceNumber" type="xs:string"/>
+      <xs:element name="IssuingDate" type="xs:date"/>
+      <xs:element name="Supplier" type="vr:Supplier_Type"/>
+      <xs:element name="GoodsDescription" type="vr:GoodsDescription_Type" maxOccurs="unbounded"/>
+      <xs:element name="TransactionDescription" type="vr:TransactionDescription_Type"/>
+      <xs:element name="Deduction" type="vr:Deduction_Type"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PurchaseInformationType">
+    <xs:sequence>
+      <xs:element name="SequenceNumber" type="RestrictedSequenceNumber_Type"/>
+      <xs:element name="ReferenceNumber" type="xs:string"/>
+      <xs:element name="IssuingDate" type="xs:date"/>
+      <xs:element name="EUSupplier" type="vr:EUSupplier_Type"/>
+      <xs:element name="GoodsDescription" type="vr:GoodsDescription_Type" maxOccurs="unbounded"/>
+      <xs:element name="TransactionDescription" type="vr:TransactionDescription_Type"/>
+      <xs:element name="Deduction" type="vr:Deduction_Type"/>
+    </xs:sequence>
+    <xs:attribute name="simplifiedInvoice" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="true"/><xs:enumeration value="false"/>
+          <xs:enumeration value="0"/><xs:enumeration value="1"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="ReleveFacturesType">
+    <xs:sequence>
+      <xs:element name="RefundingCountryCode" type="cm:MSCountryCode_Type"/>
+      <xs:element name="RefundingCurrencyCode" type="cm:MSCurrCode_Type"/>
+      <xs:element name="VATIdentificationNumber" type="vr:VATNumber_Type"/>
+      <!-- Au moins une opération (Import ou Purchase) -->
+      <xs:choice maxOccurs="unbounded">
+        <xs:element name="ImportInformation" type="ImportInformationType"/>
+        <xs:element name="PurchaseInformation" type="PurchaseInformationType"/>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="ReleveFactures" type="ReleveFacturesType"/>
+</xs:schema>

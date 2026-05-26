@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dgfip-h11-validator"
+version = "0.1.0"
+description = "Open-source generator + validator for French DGFiP H11 XML (8th VAT Directive refund — Releve-de-Factures)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Emilien GREZES", email = "contact@eurefund.fr" }
+]
+keywords = [
+    "dgfip",
+    "tva",
+    "vat",
+    "8th-directive",
+    "8eme-directive",
+    "xml",
+    "xsd",
+    "fiscal",
+    "france",
+    "european-union"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Topic :: Text Processing :: Markup :: XML",
+    "Natural Language :: French",
+    "Natural Language :: English"
+]
+requires-python = ">=3.10"
+dependencies = [
+    "lxml>=5.0",
+    "xmlschema>=3.0",
+    "jinja2>=3.1"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8"
+]
+
+[project.urls]
+Homepage = "https://github.com/artcontr/dgfip-h11-validator"
+Documentation = "https://github.com/artcontr/dgfip-h11-validator#readme"
+Repository = "https://github.com/artcontr/dgfip-h11-validator"
+Issues = "https://github.com/artcontr/dgfip-h11-validator/issues"
+
+[project.scripts]
+dgfip-h11-validate = "validate:main_cli"
+dgfip-h11-generate = "generator:main_cli"

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2ème exemple officiel DGFiP — destination Allemagne (DE), EUR, 2 acquisitions. -->
+<fr:ReleveFactures xmlns:cm="urn:ec.europa.eu:taxud:fiscalis:common:v1"
+                   xmlns:fr="http://www.minefi.gouv.fr/gaia/Releve-de-Factures_RF_Demande-remboursement-TVA8_1.0"
+                   xmlns:mes="urn:ec.europa.eu:taxud:fiscalis:message:v1"
+                   xmlns:vr="urn:ec.europa.eu:taxud:fiscalis:vatrefund:v1"
+                   xmlns:iso="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <fr:RefundingCountryCode>DE</fr:RefundingCountryCode>
+  <fr:RefundingCurrencyCode>EUR</fr:RefundingCurrencyCode>
+  <fr:VATIdentificationNumber>12345678</fr:VATIdentificationNumber>
+
+  <fr:PurchaseInformation simplifiedInvoice="1">
+    <fr:SequenceNumber>216</fr:SequenceNumber>
+    <fr:ReferenceNumber>123</fr:ReferenceNumber>
+    <fr:IssuingDate>2009-03-02</fr:IssuingDate>
+    <fr:EUSupplier>
+      <vr:Name><cm:NameFree>MandaCo</cm:NameFree></vr:Name>
+      <vr:AddressStruct>
+        <cm:Street>street</cm:Street>
+        <cm:BuildingIdentifier>123</cm:BuildingIdentifier>
+        <cm:PostCode>123456</cm:PostCode>
+        <cm:City>City</cm:City>
+      </vr:AddressStruct>
+      <vr:CountryCode>DE</vr:CountryCode>
+    </fr:EUSupplier>
+    <fr:GoodsDescription>
+      <vr:Code>10</vr:Code>
+      <vr:FreeText language="de">diversendeutch</vr:FreeText>
+    </fr:GoodsDescription>
+    <fr:GoodsDescription>
+      <vr:Code>2</vr:Code>
+    </fr:GoodsDescription>
+    <fr:TransactionDescription>
+      <vr:TaxableAmount currency="EUR">1000</vr:TaxableAmount>
+      <vr:VATAmount currency="EUR">146.30</vr:VATAmount>
+    </fr:TransactionDescription>
+    <fr:Deduction>
+      <vr:DeductibleVATAmount currency="EUR">146.30</vr:DeductibleVATAmount>
+    </fr:Deduction>
+  </fr:PurchaseInformation>
+
+  <fr:PurchaseInformation simplifiedInvoice="0">
+    <fr:SequenceNumber>1373</fr:SequenceNumber>
+    <fr:ReferenceNumber>123</fr:ReferenceNumber>
+    <fr:IssuingDate>2009-12-15</fr:IssuingDate>
+    <fr:EUSupplier>
+      <vr:Name><cm:NameFree>string</cm:NameFree></vr:Name>
+      <vr:AddressFree>1232 Strass strz 789645 STAT</vr:AddressFree>
+      <vr:CountryCode>DE</vr:CountryCode>
+      <vr:EUTraderID>
+        <vr:TaxReferenceNumber issuedBy="DE">102313</vr:TaxReferenceNumber>
+      </vr:EUTraderID>
+    </fr:EUSupplier>
+    <fr:GoodsDescription>
+      <vr:Code>6</vr:Code>
+    </fr:GoodsDescription>
+    <fr:TransactionDescription>
+      <vr:TaxableAmount currency="EUR">147.12</vr:TaxableAmount>
+      <vr:VATAmount currency="EUR">-10.10</vr:VATAmount>
+    </fr:TransactionDescription>
+    <fr:Deduction>
+      <vr:DeductibleVATAmount currency="EUR">-10.10</vr:DeductibleVATAmount>
+    </fr:Deduction>
+  </fr:PurchaseInformation>
+</fr:ReleveFactures>

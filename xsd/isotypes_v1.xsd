@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  isotypes_v1.xsd — POC reconstruction minimale.
+  Source: Documentation-Schema-ReleveDeFacture_V1.20bis (impots.gouv.fr) + namespace EU taxud:fiscalis.
+  Namespace cible : urn:ec.europa.eu:taxud:fiscalis:isotypes:v1 (dérivé — namespace officiel non publié librement)
+  Fournit : CountryCode_Type (ISO 3166-1 alpha-2), CurrCode_Type (ISO 4217), Language_Type (ISO 639-1).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1"
+           targetNamespace="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:simpleType name="CountryCode_Type">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CurrCode_Type">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Language_Type">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[a-z]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

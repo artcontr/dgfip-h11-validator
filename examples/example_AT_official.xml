@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1er exemple officiel DGFiP — destination Autriche (AT), EUR, 2 importations + 2 acquisitions. -->
+<fr:ReleveFactures xmlns:cm="urn:ec.europa.eu:taxud:fiscalis:common:v1"
+                   xmlns:fr="http://www.minefi.gouv.fr/gaia/Releve-de-Factures_RF_Demande-remboursement-TVA8_1.0"
+                   xmlns:mes="urn:ec.europa.eu:taxud:fiscalis:message:v1"
+                   xmlns:vr="urn:ec.europa.eu:taxud:fiscalis:vatrefund:v1"
+                   xmlns:iso="urn:ec.europa.eu:taxud:fiscalis:isotypes:v1"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <fr:RefundingCountryCode>AT</fr:RefundingCountryCode>
+  <fr:RefundingCurrencyCode>EUR</fr:RefundingCurrencyCode>
+  <fr:VATIdentificationNumber>01234567</fr:VATIdentificationNumber>
+
+  <fr:ImportInformation>
+    <fr:SequenceNumber>1786</fr:SequenceNumber>
+    <fr:ReferenceNumber>987</fr:ReferenceNumber>
+    <fr:IssuingDate>2009-04-25</fr:IssuingDate>
+    <fr:Supplier>
+      <vr:Name><cm:NameFree>SA AUT</cm:NameFree></vr:Name>
+      <vr:AddressFree>21 Strass Truc 78987 Stat</vr:AddressFree>
+      <vr:CountryCode>LU</vr:CountryCode>
+    </fr:Supplier>
+    <fr:GoodsDescription>
+      <vr:Code>1</vr:Code>
+      <vr:SubCode>1.10</vr:SubCode>
+    </fr:GoodsDescription>
+    <fr:TransactionDescription>
+      <vr:TaxableAmount currency="EUR">1872.91</vr:TaxableAmount>
+      <vr:VATAmount currency="EUR">-35.00</vr:VATAmount>
+    </fr:TransactionDescription>
+    <fr:Deduction>
+      <vr:ProRataRate>10</vr:ProRataRate>
+      <vr:DeductibleVATAmount currency="EUR">-3.50</vr:DeductibleVATAmount>
+    </fr:Deduction>
+  </fr:ImportInformation>
+
+  <fr:ImportInformation>
+    <fr:SequenceNumber>178</fr:SequenceNumber>
+    <fr:ReferenceNumber>986</fr:ReferenceNumber>
+    <fr:IssuingDate>2009-04-25</fr:IssuingDate>
+    <fr:Supplier>
+      <vr:Name><cm:NameFree>Fabric Co</cm:NameFree></vr:Name>
+      <vr:AddressFree>Strass Bidul 44010 StatOther</vr:AddressFree>
+      <vr:TelephoneNumber>01234567890</vr:TelephoneNumber>
+      <vr:CountryCode>LU</vr:CountryCode>
+    </fr:Supplier>
+    <fr:GoodsDescription>
+      <vr:Code>7</vr:Code>
+    </fr:GoodsDescription>
+    <fr:TransactionDescription>
+      <vr:TaxableAmount currency="EUR">1872.91</vr:TaxableAmount>
+      <vr:VATAmount currency="EUR">40</vr:VATAmount>
+    </fr:TransactionDescription>
+    <fr:Deduction>
+      <vr:ProRataRate>25</vr:ProRataRate>
+      <vr:DeductibleVATAmount currency="EUR">10.00</vr:DeductibleVATAmount>
+    </fr:Deduction>
+  </fr:ImportInformation>
+
+  <fr:PurchaseInformation simplifiedInvoice="true">
+    <fr:SequenceNumber>215</fr:SequenceNumber>
+    <fr:ReferenceNumber>123</fr:ReferenceNumber>
+    <fr:IssuingDate>2009-09-28</fr:IssuingDate>
+    <fr:EUSupplier>
+      <vr:Name><cm:NameFree>AUT-CO</cm:NameFree></vr:Name>
+      <vr:AddressFree>autre adresse</vr:AddressFree>
+      <vr:TelephoneNumber>012345678901</vr:TelephoneNumber>
+      <vr:CountryCode>IQ</vr:CountryCode>
+    </fr:EUSupplier>
+    <fr:GoodsDescription>
+      <vr:Code>1</vr:Code>
+      <vr:SubCode>1.2.6</vr:SubCode>
+    </fr:GoodsDescription>
+    <fr:TransactionDescription>
+      <vr:TaxableAmount currency="EUR">100</vr:TaxableAmount>
+      <vr:VATAmount currency="EUR">25</vr:VATAmount>
+    </fr:TransactionDescription>
+    <fr:Deduction>
+      <vr:ProRataRate>20</vr:ProRataRate>
+      <vr:DeductibleVATAmount currency="EUR">5</vr:DeductibleVATAmount>
+    </fr:Deduction>
+  </fr:PurchaseInformation>
+
+  <fr:PurchaseInformation simplifiedInvoice="false">
+    <fr:SequenceNumber>1252</fr:SequenceNumber>
+    <fr:ReferenceNumber>0123</fr:ReferenceNumber>
+    <fr:IssuingDate>2009-07-07</fr:IssuingDate>
+    <fr:EUSupplier>
+      <vr:Name><cm:NameFree>TRUCMOTOR</cm:NameFree></vr:Name>
+      <vr:AddressFree>1240 STRASS  7899456 STAT</vr:AddressFree>
+      <vr:CountryCode>AT</vr:CountryCode>
+      <vr:EUTraderID>
+        <vr:VATIdentificationNumber issuedBy="AT">AT12345789</vr:VATIdentificationNumber>
+      </vr:EUTraderID>
+    </fr:EUSupplier>
+    <fr:GoodsDescription>
+      <vr:Code>7</vr:Code>
+    </fr:GoodsDescription>
+    <fr:TransactionDescription>
+      <vr:TaxableAmount currency="EUR">120.40</vr:TaxableAmount>
+      <vr:VATAmount currency="EUR">-120.40</vr:VATAmount>
+    </fr:TransactionDescription>
+    <fr:Deduction>
+      <vr:ProRataRate>25.00</vr:ProRataRate>
+      <vr:DeductibleVATAmount currency="EUR">30.10</vr:DeductibleVATAmount>
+    </fr:Deduction>
+  </fr:PurchaseInformation>
+</fr:ReleveFactures>
